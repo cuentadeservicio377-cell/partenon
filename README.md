@@ -201,13 +201,13 @@ Then configure Stripe to send `checkout.session.completed` and `invoice.paid` ev
 
 ## Website
 
-The public site is a static five-page build hosted at [hermespartenon.online](https://hermespartenon.online/):
+The public site is a static four-page build hosted at [hermespartenon.online](https://hermespartenon.online/):
 
 - [`web/index.html`](web/index.html) — the mission: install 1 million Hermes profiles.
 - [`web/heroes.html`](web/heroes.html) — the seven heroes, each tagged as `live`, `connect`, or `roadmap`.
 - [`web/developers.html`](web/developers.html) — technical brief for judges, contributors, and integrators.
 - [`web/workshop.html`](web/workshop.html) — the 90-minute installation workshop landing page.
-- [`web/for-nous.html`](web/for-nous.html) — Pablo Meneses's independent, unsolicited role proposal to Nous Research.
+
 
 The site uses Tailwind CSS CDN, vanilla JavaScript, and a marble-and-parchment visual system. Motion is limited to `transform` and `opacity`, respects reduced-motion preferences, and leaves content visible when JavaScript or `IntersectionObserver` is unavailable. See [`DESIGN.md`](DESIGN.md) for the full spec.
 
@@ -244,7 +244,7 @@ A vertical 9:16 explainer built from AI-generated clips (Gemini Omni), ElevenLab
 
 ```text
 partenon/
-├── web/                          # Static site (index, heroes, developers, workshop, for-nous)
+├── web/                          # Static site (index, heroes, developers, workshop)
 ├── dashboard/                    # Next.js 15 + React 19 operations dashboard
 ├── partenon_api/                 # FastAPI backend: missions, cron, heroes, events, SSE
 │   ├── main.py
