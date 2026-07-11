@@ -114,7 +114,7 @@ Verification:
 - [x] Harden README credibility: real CI badge, Apache-2.0 license, alpha limits, scenario labels, authorship, and agent-assistance disclosure
 - [x] Repair web documentation URLs, metadata, dates, workshop duration, and unsupported setup claims
 - [x] Make essential reveal content progressive-enhancement safe and reduced-motion aware
-- [x] Add independent `web/for-nous.html` candidacy proposal and discreet links from all existing pages
+
 - [ ] Create `web/capabilities.html` from `docs/CAPABILITIES.md`
 - [ ] Update screenshots in README and repository
 
@@ -122,7 +122,7 @@ Verification:
 - `pytest tests/` PASS (184 passed)
 - `bash -n install.sh` PASS
 - `cd dashboard && npm run build` PASS
-- HTML parse check PASS for all five pages, including `web/for-nous.html`
+- HTML parse check PASS for all four public pages
 - Chrome opened for visual review at `http://localhost:8080`
 
 ---
