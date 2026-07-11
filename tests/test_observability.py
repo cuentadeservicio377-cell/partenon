@@ -11,7 +11,7 @@ from partenon_api.main import app
 @pytest.fixture
 def api_client_with_env(monkeypatch, temp_data_dir):
     """Provide a fresh TestClient with auth env set."""
-    os.environ.setdefault("DASHBOARD_AUTH_SECRET", "test-secret-32-chars-long")
+    os.environ.setdefault("DASHBOARD_AUTH_SECRET", "test-secret-at-least-32-characters")
 
     with TestClient(app) as client:
         yield client

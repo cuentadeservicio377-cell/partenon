@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Nous — Partenon</title>
+  <meta name="description" content="Pablo Meneses proposes a field research and adoption role to Nous Research, using Partenon as inspectable evidence and stating its limits." />
+  <link rel="canonical" href="https://hermespartenon.online/for-nous.html" />
+  <meta property="og:title" content="For Nous — A proposal from Pablo Meneses" />
+  <meta property="og:description" content="A candid proposal for Hermes field research and adoption, grounded in an independent alpha project." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hermespartenon.online/for-nous.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#050505; --panel:#0d0e10; --text:#edf1f2; --muted:#929ba1; --cyan:#00d4ff; --amber:#ffb800; --line:#262b2f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Space Grotesk',sans-serif; line-height:1.65; }
+    a { color:var(--cyan); text-decoration:none; } a:hover { text-decoration:underline; }
+    nav { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--line); background:rgba(5,5,5,.94); }
+    .nav-inner,.wrap { width:min(1120px,calc(100% - 32px)); margin:auto; }
+    .nav-inner { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand,.eyebrow { font-family:'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .brand { color:var(--text); font-weight:500; }
+    .nav-links { display:flex; gap:18px; font-size:.85rem; }
+    header { padding:clamp(80px,13vw,150px) 0 72px; border-bottom:1px solid var(--line); }
+    .eyebrow { color:var(--cyan); }
+    h1 { max-width:900px; margin:18px 0 22px; font-size:clamp(2.7rem,7vw,6.4rem); line-height:.96; letter-spacing:-.05em; }
+    .lead { max-width:760px; color:#c7ced2; font-size:clamp(1.05rem,2vw,1.35rem); }
+    .disclosure { margin-top:32px; max-width:780px; padding:18px 20px; border-left:2px solid var(--amber); background:#0b0b09; color:#c4c0b3; }
+    main { padding:72px 0; }
+    section { display:grid; grid-template-columns:minmax(180px,280px) 1fr; gap:clamp(28px,6vw,84px); padding:56px 0; border-bottom:1px solid var(--line); }
+    h2 { margin:0; font-size:1rem; color:var(--cyan); font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.1em; }
+    h3 { margin:0 0 12px; font-size:1.45rem; }
+    p { margin:0 0 18px; } .muted { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:22px; background:var(--panel); border:1px solid var(--line); }
+    ul { margin:0; padding-left:20px; } li { margin:9px 0; }
+    .plan { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+    .plan article { background:var(--panel); padding:24px; } .plan strong { color:var(--amber); font-family:'JetBrains Mono',monospace; }
+    .contacts { display:flex; flex-wrap:wrap; gap:12px; }
+    .button { display:inline-flex; padding:11px 16px; border:1px solid var(--line); color:var(--text); }
+    footer { padding:32px 0 52px; color:var(--muted); font-size:.85rem; }
+    @media(max-width:720px){ section{grid-template-columns:1fr}.cards,.plan{grid-template-columns:1fr}.nav-links a:first-child{display:none} }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="index.html">Partenon</a><div class="nav-links"><a href="developers.html">Developers</a><a href="for-nous.html" aria-current="page">For Nous</a></div></div></nav>
+  <header><div class="wrap">
+    <div class="eyebrow">A proposal by Pablo Meneses</div>
+    <h1>Turn field friction into better Hermes adoption.</h1>
+    <p class="lead">I propose the role <strong>Hermes Field Research &amp; Adoption Lead</strong>: a hands-on bridge between Hermes builders and the people trying to put agents into daily operations.</p>
+    <p class="disclosure">This is an unsolicited role proposal. It does not claim that the position exists, that Nous Research endorses Partenon, or that Partenon is a Nous product. Partenon is my independent alpha project built with Hermes Agent.</p>
+  </div></header>
+  <main class="wrap">
+    <section><h2>Thesis</h2><div><h3>Adoption is a research surface.</h3><p>Installation failures, unclear mental models, credential anxiety, workflow handoffs, and abandoned automations are product signals. A field lead can observe those signals, reproduce them, and turn them into documentation, examples, evals, and prioritized feedback for the Hermes team.</p></div></section>
+    <section><h2>The problem</h2><div class="cards"><div class="card"><h3>Builders lack field context</h3><p class="muted">Technical capability does not automatically reveal where a founder or operator loses confidence during setup.</p></div><div class="card"><h3>Users lack a safe path</h3><p class="muted">People need honest boundaries, dry-run defaults, inspectable examples, and a clear escalation path before connecting business systems.</p></div></div></section>
+    <section><h2>Evidence</h2><div><h3>Partenon is inspectable work, not proof of market traction.</h3><p>I built Partenon to explore a company-shaped Hermes system: specialized profiles, routing, shared memory, dry-run integrations, a FastAPI surface, a dashboard, deployment files, tests, and workshop material. The repository demonstrates product synthesis, implementation, documentation, and claim auditing.</p><p class="muted">It does not demonstrate production reliability, customer outcomes, one million installations, or Nous endorsement. Public business scenarios are illustrative. Live integrations require credentials and operator review.</p><a href="https://github.com/cuentadeservicio377-cell/partenon" target="_blank" rel="noopener noreferrer">Inspect the repository →</a></div></section>
+    <section><h2>Responsibilities</h2><div><ul><li>Run structured onboarding sessions and document failure modes without overstating success.</li><li>Convert recurring friction into reproducible issues, examples, eval cases, and documentation changes.</li><li>Build reference deployments and workshops that preserve security and human-review boundaries.</li><li>Maintain a feedback loop between users, community contributors, and Hermes engineering.</li><li>Publish field notes with explicit methodology, sample size, and limitations.</li></ul></div></section>
+    <section><h2>30 / 60 / 90</h2><div class="plan"><article><strong>30 days</strong><p>Learn the current Hermes roadmap and support surface. Audit onboarding. Define interview and issue-taxonomy templates.</p></article><article><strong>60 days</strong><p>Run a small, consent-based onboarding cohort. Reproduce friction. Ship documentation and reference-workflow improvements.</p></article><article><strong>90 days</strong><p>Deliver a field report, prioritized adoption backlog, repeatable workshop kit, and recommendation on whether the function merits continuation.</p></article></div></section>
+    <section><h2>Limits</h2><div><p>I would begin with hypotheses, not a claim that a new role is already justified. Cohort size, access, security review, and success criteria should be agreed with Nous. Any public reporting should separate observations from inference and avoid invented adoption or outcome metrics.</p><p>Partenon is alpha. Its APIs and profile assumptions may change; integrations require credentials; the eval loop is not fully wired into mission execution; and operators remain responsible for access control, backups, and output validation.</p></div></section>
+    <section><h2>Contact</h2><div><h3>José Pablo Meneses García</h3><p class="muted">Independent builder and author of Partenon. Development used coding and research agents under my direction and review.</p><div class="contacts"><a class="button" href="https://github.com/cuentadeservicio377-cell/partenon" target="_blank" rel="noopener noreferrer">Repository</a><a class="button" href="https://www.linkedin.com/in/pablo-meneses-garcia/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button" href="mailto:p@wsc.lat">p@wsc.lat</a></div></div></section>
+  </main>
+  <footer><div class="wrap">Independent proposal by Pablo Meneses. No Nous Research endorsement or affiliation is implied. <a href="index.html">Return to Partenon</a>.</div></footer>
+</body>
+</html>

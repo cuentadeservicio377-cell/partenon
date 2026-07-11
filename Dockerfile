@@ -10,21 +10,24 @@ RUN apt-get update \
 
 WORKDIR /app
 
-# Install Python dependencies first so layer caching works when source changes.
-COPY pyproject.toml requirements.txt ./
-RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -e '.[workspace,payments,slack,db]'
-
-# Copy the application source and install the package itself.
+# Copy package metadata and all paths referenced by the Hatch build config.
+COPY pyproject.toml requirements.txt README.md LICENSE NOTICE.md CONTRIBUTING.md SECURITY.md CHANGELOG.md ./
 COPY partenon_core/ ./partenon_core/
 COPY mcp_servers/ ./mcp_servers/
 COPY partenon_api/ ./partenon_api/
 COPY hermes/ ./hermes/
 COPY skills/ ./skills/
 COPY scripts/ ./scripts/
+COPY tests/ ./tests/
 COPY data/ ./data/
+COPY web/ ./web/
+COPY dashboard/ ./dashboard/
 COPY config/ ./config/
 COPY distribution.yaml ./
+
+# Install the project and its runtime integration extras into site-packages.
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir '.[workspace,payments,slack,db]'
 
 # Runtime image — minimal, non-root.
 FROM python:3.12-slim-bookworm AS runner
@@ -41,7 +44,7 @@ WORKDIR /app
 COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 
-# Copy the application source to the same paths used during the editable install.
+# Copy runtime files used by the API and bundled profiles.
 COPY --from=builder --chown=partenon:partenon /app/ ./
 
 USER partenon
