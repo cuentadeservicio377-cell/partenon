@@ -118,7 +118,15 @@ jobs:
         run: curl -sf http://localhost:8000/health/ready
 
       - name: Verify dashboard login page
-        run: curl -sf -o /dev/null http://localhost:3000/login
+        run: |
+          for i in {1..30}; do
+            if curl -sf -o /dev/null http://localhost:3000/login; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Dashboard did not become ready within 60 seconds" >&2
+          exit 1
 
       - name: Print service logs on failure
         if: failure()
