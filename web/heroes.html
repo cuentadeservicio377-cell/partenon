@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Heroes — The Partenon</title>
   <meta name="description" content="Meet the seven Hermes profiles that power The Partenon: Scribe, Herald, Collector, Guardian, Strategist, Diplomat, and Brain." />
+  <link rel="canonical" href="https://hermespartenon.online/heroes.html" />
+  <meta property="og:title" content="The Heroes — The Partenon" />
+  <meta property="og:description" content="Seven specialized profiles in the independent Partenon alpha reference stack." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hermespartenon.online/heroes.html" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -153,12 +158,13 @@
     .mobile-nav.open { opacity: 1; pointer-events: auto; }
 
     /* Animations */
-    .animate-on-scroll {
+    .animate-on-scroll { opacity: 1; transform: none; }
+    .enhanced-motion .animate-on-scroll {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
     }
-    .animate-on-scroll.is-visible {
+    .enhanced-motion .animate-on-scroll.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -170,12 +176,13 @@
     .animate-on-scroll.delay-6 { transition-delay: 0.48s; }
     .animate-on-scroll.delay-7 { transition-delay: 0.56s; }
 
-    .animate-scale-on-scroll {
+    .animate-scale-on-scroll { opacity: 1; transform: none; }
+    .enhanced-motion .animate-scale-on-scroll {
       opacity: 0;
       transform: scale(0.9);
       transition: opacity 0.5s var(--ease-spring), transform 0.5s var(--ease-spring);
     }
-    .animate-scale-on-scroll.is-visible {
+    .enhanced-motion .animate-scale-on-scroll.is-visible {
       opacity: 1;
       transform: scale(1);
     }
@@ -691,7 +698,7 @@
               <span class="status-tag tag-roadmap">Roadmap</span>
             </div>
             <p class="animate-on-scroll delay-2 text-base leading-relaxed mb-8" style="color: #6B6B73;">
-              The Guardian is the security and policy profile. It audits key strength, detects providers, and logs policy checks. NVIDIA GPU allocation and NemoClaw integration are roadmap.
+              The Guardian is the security and policy profile. It audits key strength, detects providers, and logs policy checks.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
@@ -715,7 +722,7 @@
                 <span class="tool-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-mono" style="border: 1px solid rgba(118,185,0,0.25); color: #76B900; background-color: rgba(118,185,0,0.03);">API Key Manager</span>
                 <span class="tool-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-mono" style="border: 1px solid rgba(118,185,0,0.25); color: #76B900; background-color: rgba(118,185,0,0.03);">Access Control</span>
                 <span class="tool-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-mono" style="border: 1px solid rgba(118,185,0,0.25); color: #76B900; background-color: rgba(118,185,0,0.03);">Audit Logs</span>
-                <span class="tool-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-mono" style="border: 1px solid rgba(118,185,0,0.25); color: #76B900; background-color: rgba(118,185,0,0.03);">NVIDIA Platform (roadmap)</span>
+
               </div>
             </div>
 
@@ -739,12 +746,12 @@
               <span class="text-xs font-semibold tracking-[0.12em] mb-2 block" style="color: #6B6B73;">MCP CONNECTIONS</span>
               <span class="inline-flex items-center gap-1.5 text-sm font-mono" style="color: #76B900;">
                 <span class="material-symbols-sharp">bolt</span>
-                Security checks (live); NVIDIA (roadmap)
+                Security checks (live)
               </span>
             </div>
 
             <blockquote class="pl-6 py-1 border-l-[3px]" style="border-left-color: #76B900;">
-              <p class="text-sm italic leading-relaxed" style="color: #6B6B73;">A marketing agency uses multiple AI models and has API keys for five different platforms. The Guardian creates a secure vault for all credentials, sets up role-based access so each hero only sees what it needs, configures NVIDIA for optimal inference costs, and establishes audit logging.</p>
+              <p class="text-sm italic leading-relaxed" style="color: #6B6B73;">Illustrative scenario: a marketing agency uses multiple AI models. The Guardian checks credential policy and records audit events; secure vaulting and role design remain the operator's responsibility.</p>
             </blockquote>
           </div>
         </div>
@@ -944,7 +951,7 @@
 
           <span class="brain-animate animate-on-scroll text-xs font-semibold tracking-[0.16em] mb-3" style="color: #D4A853;">CENTRAL INTELLIGENCE</span>
           <h2 class="brain-animate animate-on-scroll delay-1 font-cinzel text-[clamp(2rem,4vw,3.5rem)] font-normal tracking-[0.06em] mb-2" style="color: #2A2A2E;">THE BRAIN</h2>
-          <h3 class="brain-animate animate-on-scroll delay-2 font-cinzel text-[clamp(1.2rem,2vw,1.75rem)] tracking-[0.04em] mb-4" style="color: #D4A853;">G-BRAIN OF GARRY TAN</h3>
+          <h3 class="brain-animate animate-on-scroll delay-2 font-cinzel text-[clamp(1.2rem,2vw,1.75rem)] tracking-[0.04em] mb-4" style="color: #D4A853;">PARTENON SHARED MEMORY</h3>
           <div class="brain-animate animate-on-scroll delay-2 w-16 h-0.5 mb-6" style="background-color: #D4A853;"></div>
           <div class="brain-animate animate-on-scroll delay-2 flex flex-wrap gap-2 mb-6 justify-center">
             <span class="status-tag tag-live">Live</span>
@@ -1312,13 +1319,14 @@
 
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
         <p class="text-xs text-center md:text-left" style="color: rgba(247,245,240,0.4);">
-          &copy; 2025 The Partenon. Built for the Nous Research &times; NVIDIA &times; Stripe Hackathon.
+          &copy; 2026 The Partenon. Independent project created for the Nous Research &times; NVIDIA &times; Stripe Hackathon.
         </p>
         <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium" style="background: rgba(118,185,0,0.15); color: #76B900;">
           Open Source
         </span>
       </div>
     </div>
+    <div class="text-center pb-4"><a href="for-nous.html" class="text-xs opacity-50 hover:opacity-100 transition-opacity">For Nous</a></div>
   </footer>
 
   <!-- Toast -->
@@ -1396,8 +1404,11 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // IntersectionObserver for scroll animations
-    const observer = new IntersectionObserver((entries) => {
+    // Motion is optional progressive enhancement.
+    const motionOK = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SafeIntersectionObserver = window.IntersectionObserver || class { observe() {} unobserve() {} };
+    if (motionOK) document.documentElement.classList.add('enhanced-motion');
+    const observer = new SafeIntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
@@ -1406,7 +1417,7 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
 
-    document.querySelectorAll('.animate-on-scroll, .animate-scale-on-scroll, .quick-nav-item, .hero-divider, .workflow-line').forEach(el => {
+    if (motionOK) document.querySelectorAll('.animate-on-scroll, .animate-scale-on-scroll, .quick-nav-item, .hero-divider, .workflow-line').forEach(el => {
       observer.observe(el);
     });
 

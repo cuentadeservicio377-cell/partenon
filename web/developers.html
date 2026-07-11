@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Partenon — Developers</title>
   <meta name="description" content="Technical documentation for The Partenon: Model Context Protocol design, hero agent specifications, integration patterns, and deployment guides." />
+  <link rel="canonical" href="https://hermespartenon.online/developers.html" />
+  <meta property="og:title" content="Partenon — Developers" />
+  <meta property="og:description" content="Technical architecture and deployment notes for the Partenon alpha reference stack." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hermespartenon.online/developers.html" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,11 +112,15 @@
     .mobile-menu.open a:nth-child(4) { transition-delay: 260ms; }
 
     /* Reveal animations */
-    .reveal {
+    .reveal { opacity: 1; transform: none; }
+    .enhanced-motion .reveal {
       opacity: 0; transform: translateY(32px);
       transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .enhanced-motion .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .enhanced-motion .reveal { opacity: 1; transform: none; transition: none; }
+    }
 
     /* Buttons */
     .btn-primary {
@@ -1542,7 +1551,7 @@
       <div class="reveal">
         <div class="text-center mb-16" style="max-width:var(--container-narrow);margin:0 auto 4rem;">
   <span class="font-inter text-xs font-semibold tracking-[0.12em] uppercase block mb-4" style="color:#FFB800;">WORKSHOP PROTOCOL</span>
-  <h2 class="font-cinzel mb-4" style="font-size:clamp(2rem,5vw,4rem);letter-spacing:0.06em;line-height:1.1;color:#2A2A2E;">THE 2-HOUR HERMES INSTALL SESSION</h2>
+  <h2 class="font-cinzel mb-4" style="font-size:clamp(2rem,5vw,4rem);letter-spacing:0.06em;line-height:1.1;color:#2A2A2E;">THE 90-MINUTE HERMES INSTALL SESSION</h2>
   <div class="mx-auto mb-4" style="width:48px;height:2px;background-color:#FFB800;"></div>
   
 </div>
@@ -1631,12 +1640,12 @@ $ npm --version   # &gt;= <span class="sh-number">10</span>.<span class="sh-numb
 # Required accounts (free tier acceptable)
 # ✓ Google account (<span class="sh-keyword">for</span> Workspace integration)
 # ✓ Stripe account (test mode <span class="sh-keyword">for</span> development)
-# ✓ NVIDIA account (API key <span class="sh-keyword">for</span> security features)
+# Python 3.10+ and Git
 
-# One-line installation
-$ npx create-hermes@latest my-partenon
-$ cd my-partenon
-$ hermes configure --interactive</pre>
+# Use the repository's demonstrated installer
+$ git clone https://github.com/cuentadeservicio377-cell/partenon.git
+$ cd partenon
+$ ./install.sh</pre>
   <button class="copy-btn absolute top-3 right-3 p-2 rounded-md opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-white/10" style="background-color:rgba(255,255,255,0.05);" data-target="preworkshop" title="Copy to clipboard">
     <span class="material-symbols-sharp text-base copy-icon" style="color:#2A2A2E;">content_copy</span>
     <span class="material-symbols-sharp text-base check-icon hidden" style="color:#76B900;">check</span>
@@ -1718,7 +1727,7 @@ $ hermes profile use partenon-scribe</pre>
   <pre class="font-mono text-[0.8125rem] leading-[1.6] overflow-x-auto p-5 rounded-md whitespace-pre" style="background-color:#1A1A1E;color:#F7F5F0;letter-spacing:0.02em;"># Run the full stack with Docker Compose
 $ docker compose up --build -d
 
-# Services include the FastAPI backend, dashboard, and G-Brain database.</pre>
+# Services include the FastAPI backend, dashboard, and Partenon's bundled G-Brain memory database.</pre>
   <button class="copy-btn absolute top-3 right-3 p-2 rounded-md opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-white/10" style="background-color:rgba(255,255,255,0.05);" data-target="install-code-2" title="Copy to clipboard">
     <span class="material-symbols-sharp text-base copy-icon" style="color:#F7F5F0;">content_copy</span>
     <span class="material-symbols-sharp text-base check-icon hidden" style="color:#76B900;">check</span>
@@ -1743,9 +1752,9 @@ $ docker compose up --build -d
 │   ├── partenon-guardian/   # The Guardian — security / NVIDIA
 │   ├── partenon-strategist/  # The Strategist — operations
 │   ├── partenon-diplomat/# The Diplomat — CRM / relations
-│   └── partenon-brain/      # The Brain — G-Brain MCP
+│   └── partenon-brain/      # The Brain — bundled memory MCP
 ├── 📁 partenon_core/        # Router, onboarding, workflow engine
-├── 📁 gbrain/               # G-Brain MCP server + storage
+├── 📁 gbrain/               # Partenon's bundled memory service + storage
 ├── 📁 scripts/              # setup_hermes.py, demo_scribe.py
 ├── 📁 examples/             # CLI/API/MCP stubs documented on this page
 ├── 📁 docs/                 # Founder, developer, architecture docs
@@ -1991,10 +2000,11 @@ $ docker compose up --build -d
       </div>
       <div class="h-px w-full mb-8" style="background:linear-gradient(to right, transparent, var(--myth-gold), transparent);"></div>
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-xs" style="color:rgba(247,245,240,0.4);">&copy; 2025 The Partenon. Built for the Nous Research × NVIDIA × Stripe Hackathon.</p>
+        <p class="text-xs" style="color:rgba(247,245,240,0.4);">&copy; 2026 The Partenon. Independent project created for the Nous Research × NVIDIA × Stripe Hackathon.</p>
         <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium" style="background:rgba(118,185,0,0.15);color:var(--nvidia-green);">Open Source</span>
       </div>
     </div>
+    <div class="text-center pb-4"><a href="for-nous.html" class="text-xs opacity-50 hover:opacity-100 transition-opacity">For Nous</a></div>
   </footer>
 
   <!-- Toast -->
@@ -2025,10 +2035,13 @@ $ docker compose up --build -d
     updateNav();
 
     // Reveal on scroll
-    const observer = new IntersectionObserver((entries) => {
+    const motionOK = 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SafeIntersectionObserver = window.IntersectionObserver || class { observe() {} unobserve() {} };
+    if (motionOK) document.documentElement.classList.add('enhanced-motion');
+    const observer = new SafeIntersectionObserver((entries) => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal, .spec-animate').forEach(el => observer.observe(el));
+    if (motionOK) document.querySelectorAll('.reveal, .spec-animate').forEach(el => observer.observe(el));
 
     // Copy to clipboard
     function showToast(msg) {

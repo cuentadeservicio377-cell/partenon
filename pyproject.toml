@@ -4,18 +4,18 @@ build-backend = "hatchling.build"
 
 [project]
 name = "partenon"
-version = "1.0.0"
+version = "0.1.0"
 description = "Hermes Agent distribution for small business operations."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-authors = [{ name = "Partenon Authors" }]
+authors = [{ name = "José Pablo Meneses García", email = "p@wsc.lat" }]
 keywords = ["hermes", "agent", "mcp", "sme", "operations"]
 
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -29,10 +29,10 @@ dependencies = [
     "pyyaml>=6.0",
     "openpyxl>=3.1.0",
     "python-dotenv>=1.0.0",
-    "fastapi>=0.115.0",
+    "fastapi>=0.115.0,<0.129",
     "uvicorn>=0.32.0",
     "pyjwt>=2.8.0",
-    "prometheus-fastapi-instrumentator>=6.0,<7",
+    "prometheus-fastapi-instrumentator>=6.1,<7",
     "structlog>=24.1,<25",
 ]
 

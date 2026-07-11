@@ -44,7 +44,7 @@ def temp_data_dir(monkeypatch):
 @pytest.fixture
 def api_client(temp_data_dir):
     """Return a FastAPI TestClient with auth secret set."""
-    os.environ.setdefault("DASHBOARD_AUTH_SECRET", "test-secret-32-chars-long")
+    os.environ.setdefault("DASHBOARD_AUTH_SECRET", "test-secret-at-least-32-characters")
     os.environ.setdefault("DASHBOARD_APP_USERNAME", "admin")
     os.environ.setdefault("DASHBOARD_APP_PASSWORD", "partenon")
 

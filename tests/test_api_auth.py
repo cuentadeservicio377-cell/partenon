@@ -42,7 +42,7 @@ def test_protected_route_with_valid_token(api_client, auth_token):
 
 
 def test_protected_route_with_expired_token(api_client, monkeypatch):
-    monkeypatch.setenv("DASHBOARD_AUTH_SECRET", "test-secret-32-chars-long")
+    monkeypatch.setenv("DASHBOARD_AUTH_SECRET", "test-secret-at-least-32-characters")
     import partenon_api.auth as auth
 
     original_ttl = auth.ACCESS_TOKEN_TTL_HOURS

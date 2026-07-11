@@ -112,7 +112,7 @@ class IntentRouter:
     def route(self, message: str) -> Optional[str]:
         """Route a message to the appropriate profile. Returns profile name or None."""
         message_lower = message.lower()
-        scores = {}
+        scores: Dict[str, int] = {}
 
         for profile_name, patterns in self.INTENT_PATTERNS.items():
             if profile_name not in self.active_profiles:
@@ -133,13 +133,13 @@ class IntentRouter:
         if not scores:
             return None
 
-        return max(scores, key=scores.get)
+        return max(scores, key=lambda profile: scores[profile])
 
     def route_with_context(
         self,
         message: str,
-        last_profile: str = None,
-        last_entity: str = None,
+        last_profile: Optional[str] = None,
+        last_entity: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Route with conversation context."""
         result = {

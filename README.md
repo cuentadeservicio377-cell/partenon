@@ -18,10 +18,12 @@
   <a href="https://github.com/cuentadeservicio377-cell/partenon">
     <img src="https://img.shields.io/badge/repo-github-181717?logo=github" alt="GitHub repo">
   </a>
-  <img src="https://img.shields.io/badge/build-passing-00D4FF" alt="Build passing">
+  <a href="https://github.com/cuentadeservicio377-cell/partenon/actions/workflows/ci.yml">
+    <img src="https://github.com/cuentadeservicio377-cell/partenon/actions/workflows/ci.yml/badge.svg" alt="CI status">
+  </a>
   <img src="https://img.shields.io/badge/python-3.10+-FFB800?logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/next.js-15.1.3-000000?logo=next.js&logoColor=white" alt="Next.js 15.1.3">
-  <img src="https://img.shields.io/badge/license-TBD-lightgrey" alt="License TBD">
+  <img src="https://img.shields.io/badge/next.js-15.5.20-000000?logo=next.js&logoColor=white" alt="Next.js 15.5.20">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
 </p>
 
 Partenon turns your company into a shared workspace where specialized AI agents handle finance, marketing, payments, security, operations, relationships, and memory. It is built on real Python skills, Hermes Agent profiles, Google Workspace, Stripe, and G-Brain — with honest labels about what runs out-of-the-box, what needs your credentials, and what is still on the roadmap.
@@ -57,30 +59,32 @@ graph LR
 - **Hermes** = the company. Not a CEO, not a chatbot. The entity that publishes missions because it needs help.
 - **The heroes** = seven specialized agents that take missions.
 - **partenon-core** = the router, onboarding engine, workflow engine, and eval loop.
-- **G-Brain** = shared memory across heroes.
+- **G-Brain** = Partenon's name for its bundled shared-memory MCP service. It is not presented as, affiliated with, or endorsed by Garry Tan or his similarly named project.
 - **Google Workspace / Stripe** = the delivery surface. Google and Stripe integrations require your own credentials; local install and SQLite memory work without them.
 
 ---
 
-## Three real use cases
+## Three illustrative scenarios
 
-### 1. Coffee shop that finally sees its margin
+The following are illustrative scenarios, not customer deployments, measured outcomes, or claims of results. They show intended workflows and where live integrations could fit.
+
+### 1. Illustrative scenario: coffee shop that wants to see its margin
 
 The Scribe parses monthly bank exports, classifies costs as fixed or variable, and writes them into a Google Sheet. The owner sees that labor and supplies are eating 62% of revenue. The Strategist schedules a weekly review. In two weeks the owner adjusts scheduling and reduces waste.
 
-**Outcome**: a live margin dashboard and a 15% cost reduction.
+**Illustrative outcome**: a margin dashboard and a possible cost-reduction target. The 15% figure is hypothetical, not measured by Partenon.
 
-### 2. Agency that stops losing proposals
+### 2. Illustrative scenario: agency improving proposal follow-up
 
 The Diplomat registers every prospect, logs calls, and tracks proposal milestones. The Strategist creates a project and checklist when a quote is approved. The Collector invoices the retainer and follows up automatically. The Herald turns closed deals into case-study content.
 
-**Outcome**: no deal slips through the cracks; cash flow is visible weekly.
+**Illustrative outcome**: a workflow designed to reduce missed follow-ups and make cash flow visible weekly.
 
-### 3. SaaS startup that secures its keys
+### 3. Illustrative scenario: SaaS startup reviewing key hygiene
 
 The Guardian audits every profile's permissions and flags API keys older than 90 days. The Scribe tracks cloud and contractor spend against runway. The Collector manages Stripe subscriptions and failed payment retries. The Brain indexes pricing and positioning decisions for every new hire.
 
-**Outcome**: clean access hygiene and a single source of truth for company decisions.
+**Illustrative outcome**: improved access hygiene and a shared record of company decisions.
 
 ---
 
@@ -120,7 +124,7 @@ For a full 15-minute walkthrough, see [`docs/QUICKSTART.md`](docs/QUICKSTART.md)
 
 ## Deploy with Docker Compose
 
-For a production-ready stack:
+For a deployable reference stack:
 
 ```bash
 cp .env.example .env
@@ -197,14 +201,15 @@ Then configure Stripe to send `checkout.session.completed` and `invoice.paid` ev
 
 ## Website
 
-The public site is a static four-page build hosted at [hermespartenon.online](https://hermespartenon.online/):
+The public site is a static five-page build hosted at [hermespartenon.online](https://hermespartenon.online/):
 
 - [`web/index.html`](web/index.html) — the mission: install 1 million Hermes profiles.
 - [`web/heroes.html`](web/heroes.html) — the seven heroes, each tagged as `live`, `connect`, or `roadmap`.
 - [`web/developers.html`](web/developers.html) — technical brief for judges, contributors, and integrators.
 - [`web/workshop.html`](web/workshop.html) — the 90-minute installation workshop landing page.
+- [`web/for-nous.html`](web/for-nous.html) — Pablo Meneses's independent, unsolicited role proposal to Nous Research.
 
-The site uses Tailwind CSS CDN, vanilla JavaScript, and the Partenon design system (marble/parchment, Cinzel + Inter, no banned fonts, no emojis, only `transform`/`opacity` animations). See [`DESIGN.md`](DESIGN.md) for the full spec.
+The site uses Tailwind CSS CDN, vanilla JavaScript, and a marble-and-parchment visual system. Motion is limited to `transform` and `opacity`, respects reduced-motion preferences, and leaves content visible when JavaScript or `IntersectionObserver` is unavailable. See [`DESIGN.md`](DESIGN.md) for the full spec.
 
 ---
 
@@ -239,7 +244,7 @@ A vertical 9:16 explainer built from AI-generated clips (Gemini Omni), ElevenLab
 
 ```text
 partenon/
-├── web/                          # Static site (index, heroes, developers, workshop)
+├── web/                          # Static site (index, heroes, developers, workshop, for-nous)
 ├── dashboard/                    # Next.js 15 + React 19 operations dashboard
 ├── partenon_api/                 # FastAPI backend: missions, cron, heroes, events, SSE
 │   ├── main.py
@@ -302,7 +307,7 @@ partenon/
 - [x] Repair Sprint — MCP runtime unification: API store, workflow engine, and integrations now use the Hermes `partenon-memory` and domain MCP servers instead of parallel JSON files.
 - [x] Phase 5 — Gateway messaging: Telegram/Email gateway skill, command namespace, file routing, group-chat guard, API dry-run endpoint.
 - [x] Phase 6 — Deployment world: Docker Compose, CI/CD, structured logging, metrics, release process.
-- [x] Phase 7 — Website reality: marketing claims audited, four-page site deployed, workshop landing live.
+- [x] Phase 7 — Website reality: marketing claims audited, five-page site prepared, workshop landing live.
 - [ ] Phase 7b — Capabilities page + refreshed screenshots in README.
 - [ ] Functional eval loop wired into the router and hero runtime.
 - [ ] Publishing and dispatch integrations for Herald, Collector, and Diplomat.
@@ -311,10 +316,18 @@ partenon/
 
 ## Known gaps
 
+- Partenon is alpha software and a reference implementation, not a production-certified service. APIs, profile schemas, and operational assumptions may change.
 - The eval loop in `partenon_core/tools/eval_loop.py` scores outputs but is not yet wired into mission execution.
 - Live integrations require real credentials and are not enabled by default.
 - Gateway messaging (Telegram/Email) is wired as a Hermes skill with an API dry-run endpoint; live bot polling requires a running adapter.
+- Operators remain responsible for credential handling, access controls, backups, integration quotas, human review, and validating outputs before business use.
 See [`MISSING_IMPLEMENTATION.md`](MISSING_IMPLEMENTATION.md) for the full audit.
+
+## Authorship and development process
+
+Partenon is authored and maintained by **Pablo Meneses**. Design, implementation, documentation, and review have been developed with assistance from coding and research agents. Agent assistance does not imply authorship, endorsement, validation, or affiliation by Nous Research or any integration provider. Pablo Meneses is responsible for the project's direction and published claims.
+
+This is an independent open-source project built on Hermes Agent. It is not an official Nous Research product and has not been endorsed by Nous Research.
 
 ---
 
@@ -323,7 +336,7 @@ See [`MISSING_IMPLEMENTATION.md`](MISSING_IMPLEMENTATION.md) for the full audit.
 - [Hermes Agent](https://hermes-agent.nousresearch.com/)
 - [NVIDIA NemoClaw](https://www.nvidia.com/en-us/ai/nemoclaw/)
 - [Stripe Agent Toolkit](https://github.com/stripe/ai)
-- [G-Brain](https://github.com/garrytan/gbrain)
+
 
 ---
 
